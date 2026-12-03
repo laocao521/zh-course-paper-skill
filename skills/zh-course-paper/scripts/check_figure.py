@@ -50,10 +50,10 @@ def _check_raster(path: str, ext: str, min_dpi: int,
         return issues, info
 
     try:
-        img = Image.open(path)
-        info["size_px"] = img.size  # (w, h)
-        dpi = img.info.get("dpi")
-        info["dpi"] = dpi
+        with Image.open(path) as img:
+            info["size_px"] = img.size  # (w, h)
+            dpi = img.info.get("dpi")
+            info["dpi"] = dpi
     except Exception as e:
         issues.append(("FAIL", f"无法读取图像：{e}"))
         return issues, info
