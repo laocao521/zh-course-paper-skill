@@ -1,0 +1,92 @@
+% Standalone XeLaTeX/TikZ Architecture Template — Ocean Dusk + Patrick-Healy Research Mode
+% Compile via: python <skill>/scripts/build_tikz.py arch_ocean_dusk.tex --out-dir figures
+\documentclass[border=8pt]{standalone}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+
+% WCAG-AA Audited Ocean Dusk Palette (100% matched to paper_plot_style.py!)
+\definecolor{odTeal}{HTML}{264653}   % Deep authoritative teal (default structure, CR=10.08)
+\definecolor{odCoral}{HTML}{C84B31}  % Terracotta coral (core innovation & loss, CR=4.66)
+\definecolor{odJade}{HTML}{1E7B70}   % Botanical jade (stable input sources, CR=5.09)
+\definecolor{odSlate}{HTML}{5C6773}  % Cool slate gray (residual path & grouping, CR=5.77)
+
+\begin{document}
+% Presentation mode: research
+\begin{tikzpicture}[
+  font=\sffamily,
+  >=Stealth,
+  title/.style={font=\sffamily\bfseries\normalsize, text=odTeal},
+  directlabel/.style={font=\sffamily\scriptsize, align=center, text=odSlate},
+  researchlabel/.style={font=\sffamily\scriptsize\bfseries, align=center, text=odTeal!85},
+  box/.style={
+    draw=odTeal!90, fill=odTeal!6, rounded corners=2pt,
+    line width=0.8pt, align=center, inner sep=5pt,
+    minimum width=3.15cm, minimum height=1.08cm,
+    font=\sffamily\footnotesize
+  },
+  sourcebox/.style={box, draw=odJade!90, fill=odJade!7},
+  corebox/.style={box, draw=odCoral!92, fill=odCoral!8},
+  lossbox/.style={box, draw=odCoral!92, fill=odCoral!7, minimum height=2.12cm, minimum width=3.3cm},
+  opnode/.style={
+    draw=odTeal!85, fill=white, rounded corners=2pt,
+    line width=0.7pt, inner sep=3pt, font=\sffamily\scriptsize\bfseries, text=odTeal
+  },
+  arr/.style={->, line width=0.8pt, draw=odTeal!90},
+  optarr/.style={->, line width=0.75pt, dashed, draw=odSlate}
+]
+
+% Stage 1: Sources
+\node[sourcebox] (xseq) {\textbf{观测序列}\\[2pt]\scriptsize $X \in \mathbb{R}^{T\times d}$};
+\node[sourcebox, below=1.25cm of xseq] (graph) {\textbf{先验结构图}\\[2pt]\scriptsize $G=(V,E)$};
+
+% Stage 2: Cross-scale Encoder
+\node[box, right=1.35cm of xseq] (conv) {\textbf{局部时序卷积}\\[2pt]\scriptsize 多尺度特征};
+\node[corebox, right=1.35cm of graph] (attn) {\textbf{\color{odCoral!92!black}全局语义注意力}\\[2pt]\scriptsize 跨层结构交互};
+\node[opnode] (gate) at ($(conv.south)!0.5!(attn.north)$) {门控融合 $\oplus$};
+
+\begin{scope}[on background layer]
+  \node[draw=odSlate!55, dashed, rounded corners=2pt, line width=0.7pt,
+        fill=odTeal!2, fit=(conv)(attn)(gate), inner sep=4.5mm] (encoder) {};
+\end{scope}
+
+% Stage 3: Adaptive Alignment
+\node[lossbox, right=1.35cm of encoder] (align) {
+  \textbf{\color{odCoral!92!black}自适应分布对齐}\\[4pt]
+  \scriptsize $\mathcal{L}=\mathcal{L}_{\mathrm{task}}+\lambda\mathcal{L}_{\mathrm{align}}$
+};
+
+% Stage 4: Calibrated Outputs
+\coordinate (outanchor) at ($(align.east)+(1.3cm,0)$);
+\node[box, anchor=west] (yhat) at ($(outanchor)+(0,1.16)$) {\textbf{点估计 $\hat{y}$}\\[2pt]\scriptsize 主任务预测};
+\node[box, anchor=west] (ci95) at ($(outanchor)+(0,-1.16)$) {\textbf{95\% 置信区间}\\[2pt]\scriptsize 共形校准};
+
+% Main semantic arrows
+\draw[arr] (xseq.east) -- (conv.west);
+\draw[arr] (graph.east) -- (attn.west);
+\draw[arr] (conv.south) -- (gate.north);
+\draw[arr] (attn.north) -- (gate.south);
+\draw[arr] (encoder.east) -- (align.west);
+\draw[arr] ($(align.east)+(0,0.42)$) -- (yhat.west);
+\draw[arr] ($(align.east)+(0,-0.42)$) -- (ci95.west);
+
+% Residual skip path cleanly routed below protected title band
+\coordinate (skipY) at ($(encoder.north)+(0,0.55)$);
+\draw[optarr] (xseq.north) |- (skipY) -| (align.north);
+\node[directlabel, fill=white, inner sep=2pt] at (skipY) {跨层残差捷径};
+
+% Stage descriptors cleanly aligned at bottom
+\node[researchlabel] at (graph.south |- encoder.south) [yshift=-5.5mm] {(1) 多源输入};
+\node[researchlabel] at (encoder.south) [yshift=-5.5mm] {(2) 跨尺度编码器};
+\node[researchlabel] at (align.south |- encoder.south) [yshift=-5.5mm] {(3) 自适应对齐};
+\node[researchlabel] at (ci95.south |- encoder.south) [yshift=-5.5mm] {(4) 校准输出};
+
+% Protected title band mathematically centered across full width
+\coordinate (figMid) at ($(xseq.west)!0.5!(yhat.east)$);
+\node[title] at (figMid |- skipY) [yshift=9.5mm] {跨尺度结构感知与自适应对齐框架};
+
+\end{tikzpicture}
+\end{document}

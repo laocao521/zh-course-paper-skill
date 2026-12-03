@@ -1,0 +1,191 @@
+% !TEX program = xelatex
+% ============================================================================
+% 中文标准结课大作业论文模板 (zh-course-paper)
+% 排版规范：ctexart 单栏标准学术格式 + GB/T 7714-2015 顺序编码制 + 三线表
+% 编译方式：python <skill>/scripts/build_paper.py main.tex
+% ============================================================================
+\documentclass[a4paper, zihao=-4, linespread=1.35]{ctexart}
+
+% --- 页面边距（国内高校标准课程论文版心） ---
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.0cm, right=3.0cm]{geometry}
+
+% --- 字体与西文排版（正文宋体 + 标题黑体 + 西文 Times New Roman） ---
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% --- 数学、图表与三线表 ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{xcolor}
+
+% --- Ocean Dusk 学术低饱和配色（用于极克制的超链接与强调，正文保持纯黑） ---
+\definecolor{odTeal}{HTML}{264653}
+\definecolor{odCoral}{HTML}{C84B31}
+
+% --- 图表标题规范（五号黑体标签 + 五号宋体正文，表上、图下） ---
+\captionsetup{
+  font={small},
+  labelfont={bf, sf},
+  labelsep=quad,
+  skip=6pt
+}
+
+% --- 章节标题规范（对齐国内中文核心期刊/课程论文习惯） ---
+\ctexset{
+  section = {
+    format = \zihao{4}\heiti\bfseries\raggedright,
+    beforeskip = 14pt plus 3pt minus 2pt,
+    afterskip = 6pt plus 2pt,
+  },
+  subsection = {
+    format = \zihao{-4}\heiti\bfseries\raggedright,
+    beforeskip = 10pt plus 2pt minus 1pt,
+    afterskip = 4pt plus 1pt,
+  },
+  subsubsection = {
+    format = \zihao{-4}\kaishu\bfseries\raggedright,
+    beforeskip = 6pt plus 1pt,
+    afterskip = 3pt,
+  }
+}
+
+% --- 页眉页脚 ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\zihao{-5}\color{black!65} 《课程名称》结课论文}
+\fancyhead[R]{\zihao{-5}\color{black!65} 跨尺度结构感知与自适应对齐方法研究}
+\fancyfoot[C]{\zihao{-5} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- 参考文献：GB/T 7714-2015 顺序编码制（上标引用 [1]） ---
+\usepackage[sort&compress]{gbt7714}
+\bibliographystyle{gbt7714-numeric}
+
+% --- 超链接（克制深青灰，不画刺眼红绿框） ---
+\usepackage[colorlinks=true, linkcolor=odTeal, citecolor=odTeal, urlcolor=odTeal]{hyperref}
+
+% --- 论文元信息 ---
+\newcommand{\PaperTitleZh}{跨尺度结构感知与自适应对齐方法研究}
+\newcommand{\PaperTitleEn}{Research on Cross-Scale Structure-Aware Representation and Adaptive Alignment}
+\newcommand{\AuthorName}{学生姓名}
+\newcommand{\StudentID}{2026000001}
+\newcommand{\CourseName}{高等机器学习 / 课程名称}
+\newcommand{\InstructorName}{授课教师姓名}
+\newcommand{\DepartmentName}{学院与专业名称}
+\newcommand{\SubmitDate}{2026 年 12 月}
+
+\begin{document}
+
+% ==================== 标题与课程元信息区 ====================
+\thispagestyle{plain}
+\begin{center}
+  {\zihao{2}\heiti\bfseries \PaperTitleZh \par}
+  \vspace{6pt}
+  {\zihao{4} \PaperTitleEn \par}
+  \vspace{12pt}
+  {\zihao{5}\fangsong
+    \AuthorName\quad（学号：\StudentID）\\[3pt]
+    \DepartmentName\quad$\cdot$\quad 课程：\CourseName\\[2pt]
+    任课教师：\InstructorName\quad$\cdot$\quad \SubmitDate
+  \par}
+\end{center}
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{8pt}
+
+% ==================== 中文摘要 ====================
+\noindent{\zihao{5}\heiti\bfseries 摘\quad 要：}{\zihao{5}\songti
+针对有限样本与结构异质场景下传统表征模型泛化能力受限、特征分布偏移显著的问题，本文提出一种融合局部时序卷积与全局语义注意力的跨尺度结构感知与自适应对齐框架。该方法首先通过多尺度感受野提取局部细粒度动态特征，随后引入跨层语义交互机制捕获全局先验结构约束，并在目标函数中构造自适应分布对齐正则项以稳定不确定性校准。在多组不同样本规模（$N \in [100, 5000]$）上的对比实验与边际效应实证表明，本文方法在小样本条件（$N=100$）下较强基线提升 6.8 个百分点，且各核心机制贡献均达到统计显著水平（$p < 0.01$）。
+\par}
+\vspace{4pt}
+\noindent{\zihao{5}\heiti\bfseries 关键词：}{\zihao{5}\songti 跨尺度表征；结构感知；自适应分布对齐；置信区间校准\par}
+
+\vspace{8pt}
+
+% ==================== 英文摘要（如课程不要求可整段注释） ====================
+\noindent{\zihao{5}\bfseries Abstract: }{\zihao{5}
+To address limited generalization and distribution shift under small-sample and structurally heterogeneous regimes, this paper proposes a cross-scale structure-aware and adaptive alignment framework combining local temporal convolutions with global semantic attention. Experimental results across varying sample sizes ($N \in [100, 5000]$) demonstrate a 6.8 percentage-point gain over the strong baseline at $N=100$, with statistically significant marginal contributions ($p < 0.01$) across core architectural components.
+\par}
+\vspace{4pt}
+\noindent{\zihao{5}\bfseries Keywords: }{\zihao{5} Cross-scale representation; Structure-aware modeling; Adaptive alignment; Uncertainty calibration\par}
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+
+% ==================== 正文开始 ====================
+\section{引言}
+
+在复杂系统建模与高维数据推理任务中，观测数据往往同时呈现局部时序依赖与全局拓扑关联\cite{vaswani2017attention, zhou2021machine}。现有主流深度模型在充足样本条件下能够拟合复杂非线性映射，但在课程实证与真实工程常见的中小样本场景下，单一尺度的编码结构极易对局部噪声过拟合，导致跨分布泛化性能退化\cite{he2016deep}。
+
+围绕上述问题，本文的主要工作包括：（1）设计双分支跨尺度特征编码器，将局部时序卷积与全局语义注意力通过门控融合机制有机结合；（2）提出联合任务损失与分布对齐正则的优化目标，并结合共形校准输出可靠的 95\% 置信区间；（3）在多样本规模设置下完成系统的对比实验、消融检验与机制边际贡献分析。
+
+\section{方法设计与理论框架}
+
+本文提出的整体框架如图~\ref{fig:arch} 所示，由多源输入表示、跨尺度特征编码器、自适应分布对齐模块与校准预测头四个阶段构成。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_arch.pdf}
+  \caption{跨尺度结构感知与自适应对齐框架总体结构示意图。输入观测序列 $X$ 与先验结构图 $G$ 经双分支编码与门控融合后，结合跨层残差捷径完成分布对齐与不确定性校准。}
+  \label{fig:arch}
+\end{figure}
+
+设输入观测序列为 $X \in \mathbb{R}^{T \times d}$，先验结构图为 $G = (V, E)$。为平衡主任务拟合精度与跨域表示一致性，构造如下联合优化目标：
+\begin{equation}
+  \mathcal{L}(\theta) = \mathcal{L}_{\mathrm{task}}(\hat{y}, y) + \lambda \, \mathcal{L}_{\mathrm{align}}(H_{\mathrm{local}}, H_{\mathrm{global}}),
+  \label{eq:loss}
+\end{equation}
+其中 $\mathcal{L}_{\mathrm{task}}$ 为主任务预测损失，$\mathcal{L}_{\mathrm{align}}$ 度量双分支隐表征间的分布散度，$\lambda > 0$ 为自适应平衡系数。
+
+\section{实验设置与结果分析}
+
+\subsection{定量对比与规范三线表}
+
+所有实验均在 5 组独立随机种子下重复执行，报告宏平均 F1 分数（Macro-F1）与 95\% 置信区间。表~\ref{tab:main_results} 汇总了不同样本规模下的主要定量对比结果。
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同样本规模下各对比模型的测试集宏平均 F1 性能对比（均值 $\pm$ 95\% CI，$n=5$）}
+  \label{tab:main_results}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    模型方法 & $N=100$ & $N=500$ & $N=2000$ & $N=5000$ \\
+    \midrule
+    传统基线 & $62.0 \pm 2.3$ & $71.5 \pm 1.8$ & $77.9 \pm 1.4$ & $79.6 \pm 1.2$ \\
+    强基线模型 & $67.4 \pm 2.0$ & $79.4 \pm 1.6$ & $86.2 \pm 1.2$ & $88.0 \pm 1.1$ \\
+    \textbf{本文方法} & \textbf{74.2 $\pm$ 1.7} & \textbf{85.8 $\pm$ 1.2} & \textbf{90.8 $\pm$ 0.9} & \textbf{92.1 $\pm$ 0.8} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{样本规模演变与核心机制边际贡献}
+
+图~\ref{fig:exp_main} 进一步展示了测试集性能随样本规模变化的完整趋势（叠加 $n=5$ 次独立重复原始观测点）及五个关键机制特征的标准化回归效应量。由图~\ref{fig:exp_main}(a) 可见，本文方法在全样本区间内均显著优于基线，尤其在 $N=100$ 的稀缺样本条件下取得了 $+6.8$ 个百分点的领先优势；由图~\ref{fig:exp_main}(b) 可知，结构先验项（$+0.184^{***}$）与跨层语义对齐（$+0.126^{***}$）是驱动性能提升的最主要正向因子，而位置偏置项未呈现统计显著性（$p > 0.05$）。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_exp.pdf}
+  \caption{泛化性能演变与机制边际贡献分析。(a) 不同训练样本规模下各方法测试集宏平均 F1 均值、95\% 置信区间阴影带及 $n=5$ 独立重复散点；(b) 各机制特征的标准化回归效应量与 95\% 置信区间，虚线表示零效应基准线。}
+  \label{fig:exp_main}
+\end{figure}
+
+\section{结论与展望}
+
+本文针对小样本异质结构建模问题提出了跨尺度结构感知与自适应对齐框架，并通过严格的多随机种子对比实验与边际效应实证验证了方法的有效性。未来工作将进一步探索动态图演化场景下的在线自适应校准机制，以降低高维长序列推理的计算开销。
+
+% ==================== 参考文献（GB/T 7714-2015 自动生成） ====================
+\bibliography{refs}
+
+\end{document}
