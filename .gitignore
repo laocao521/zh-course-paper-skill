@@ -17,6 +17,7 @@ venv/
 *.toc
 *.xdv
 _page_previews/
+skills/zh-course-paper/examples/_output/
 
 # OS / Editor
 .DS_Store
