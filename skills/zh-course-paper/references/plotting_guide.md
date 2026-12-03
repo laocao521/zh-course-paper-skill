@@ -15,20 +15,19 @@ Set `figsize` directly to final print size so font pt sizes remain exact:
 - **Multi-panel 2×2 grid**: `(7.4, 5.4)` in
 
 ## 3. Four Chart-Family Recipes (Ocean Dusk Default)
-All four share `apply_theme(theme="ocean_dusk", lang="zh")`:
-1. **Experimental / Learning Curves + 95% CI**:
-   - Use `cfg["series_styles"]` (`coral` solid circle, `deep_teal` dashed hollow square, `slate` dotted hollow triangle).
-   - Plot `fill_between(..., alpha=0.13, linewidth=0)` + raw replicate points (`s=7.5, alpha=0.30`) + direct end-of-line labels on the right with extended `xlim`.
-2. **Empirical / Ablation Forest Plot**:
-   - Vertical dashed zero reference line (`#777777`, `lw=0.55`).
-   - Top positive factor in `coral` (`#C84B31`), remaining significant positives in `deep_teal` (`#264653`), significant negative in `jade` (`#1E7B70`), non-significant (`n.s.`) in hollow `#666666`.
+All four share `apply_theme(theme="ocean_dusk", lang="zh")` and have runnable reference implementations under `examples/`:
+1. **Experimental / Learning Curves + 95% CI** (`examples/plot_learning_curve_ci.py`):
+   - Use `cfg["series_styles"]` (`coral` solid circle, `deep_teal` dashed hollow square, `slate` dotted hollow triangle, `jade` dash-dot hollow diamond).
+   - Plot `fill_between(..., alpha=0.13, linewidth=0)` + raw replicate points (`s=8.5, alpha=0.28`) + direct end-of-line labels on the right with extended `xlim`.
+2. **Empirical / Ablation Forest Plot** (`examples/plot_ablation_forest.py`):
+   - Vertical dashed zero reference line (`#7A828A`, `lw=0.65`).
+   - Top positive factor in `coral` (`#C84B31`), remaining significant positives in `deep_teal` (`#264653`), significant negative in `jade` (`#1E7B70`), non-significant (`n.s.`) in hollow `slate` (`#5C6773`).
    - Right-aligned exact effect size + significance stars (`+0.184***`) + subtle p-value footnote in bottom-right.
-3. **Distribution Comparison (Boxplot + Stripplot)**:
-   - Low-opacity filled boxplot (`alpha=0.20`, `showfliers=False`, crisp `#111111` median line) + overlaid jittered raw points (`edgecolors="white", lw=0.35`) + clean 0.7pt significance bracket.
-4. **Correlation / Confusion Heatmap**:
-   - Diverging data centered at 0 → `cmap="RdBu_r", vmin=-1, vmax=1`.
-   - Single-direction matrix (e.g., confusion matrix / attention) → `cmap="Blues"` or `viridis`.
-   - Add crisp white grid borders (`linewidth=1.2`) and auto-contrasted value labels (`white` when `|v| > 0.62`, else `#1A1A1A`).
+3. **Distribution Comparison (Boxplot + Stripplot)** (`examples/plot_distribution_boxstrip.py`):
+   - Low-opacity filled boxplot (`alpha=0.20`, `showfliers=False`, crisp `#181818` median line) + overlaid jittered raw points (`edgecolors="white", lw=0.38`) + clean `0.68pt` significance brackets.
+4. **Correlation / Confusion Heatmap** (`examples/plot_correlation_heatmap.py`):
+   - Diverging data centered at 0 → Ocean Dusk diverging colormap (`#264653 ↔ #F7F9FA ↔ #C84B31`, `vmin=-1, vmax=1`) or `RdBu_r`.
+   - Use `ax.pcolormesh(..., edgecolors="white", linewidth=1.25)` (and a `pcolormesh` colorbar strip) instead of `imshow` so `.svg` and `.pdf` stay 100% pure vector without embedded base64 bitmaps, paired with auto-contrasted value labels (`white` when `|v| >= 0.62`, else `#1A1A1A`).
 
 ## 4. Manual Post-Editing Workflow (Layout & Fonts)
 After code generates 90% of the figure, the user can manually polish the final 10%:
