@@ -123,7 +123,16 @@ TOL_LIGHT: Final = [
     "#DDDDDD",
 ]
 
+# WCAG-AA audited Ocean Dusk core 4-color palette (>= 4.5 contrast on #FFFFFF).
+OCEAN_DUSK: Final = [
+    "#C84B31",
+    "#264653",
+    "#1E7B70",
+    "#5C6773",
+]
+
 PALETTES: Final = {
+    "ocean_dusk": OCEAN_DUSK,
     "okabe_ito": OKABE_ITO_LIST,
     "okabe_ito_on_white": OKABE_ITO_ON_WHITE,
     "wong": WONG,
