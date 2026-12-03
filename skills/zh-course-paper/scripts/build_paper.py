@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -74,6 +75,9 @@ def main() -> int:
     if needs_bibtex:
         print(f"[2/4] BibTeX (GB/T 7714): {stem}.aux")
         bib = _run(["bibtex", stem], work_dir)
+        bbl_path = work_dir / f"{stem}.bbl"
+        if (bib.returncode != 0 or not bbl_path.exists()) and shutil.which("bibtex8"):
+            bib = _run(["bibtex8", "--wolfgang", stem], work_dir)
         if bib.returncode != 0:
             print("[WARN] BibTeX reported issues:")
             if bib.stdout:
