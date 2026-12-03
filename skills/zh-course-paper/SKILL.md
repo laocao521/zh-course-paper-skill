@@ -37,10 +37,20 @@ A unified workflow for producing **standard Chinese course papers** (`ctexart` +
 
 *(Below, `<skill-dir>` denotes the directory containing this `SKILL.md` file.)*
 
-### Step 1: Scaffold the Paper Project
+### Step 1: Scaffold the Paper Project & Convert Experimental Tables
 1. Copy the starter template from [resources/latex_template/](./resources/latex_template/) (`main.tex`, `refs.bib`) into the user's project directory and create a `figures/` folder.
-2. Fill in `\PaperTitleZh`, `\PaperTitleEn`, `\AuthorName`, `\StudentID`, `\CourseName`, `\InstructorName`, `\DepartmentName`, and `\SubmitDate`.
-3. For detailed Chinese typesetting, three-line tables (`booktabs`), and `GB/T 7714-2015` BibTeX conventions, read [references/latex_gbt7714_guide.md](./references/latex_gbt7714_guide.md).
+2. Fill in `\UniversityName`, `\PaperCategory`, `\PaperTitleZh`, `\PaperTitleEn`, `\AuthorName`, `\StudentID`, `\CourseName`, `\InstructorName`, `\DepartmentName`, and `\SubmitDate`.
+3. **One-Click Standalone Cover Page Toggle**:
+   * Leave `\coverpagetrue` enabled (default) in `main.tex` to generate a formal unnumbered university course paper cover page (body text automatically starts at page `1`).
+   * Switch to `\coverpagefalse` for a compact single-page header layout on short course reports.
+4. **One-Click CSV to `booktabs` Three-Line Table**:
+   * Whenever experimental metrics live in `.csv` or `.tsv` files, convert them directly into standard Chinese three-line tables (`\toprule` / `\midrule` / `\bottomrule`, caption above table, automatic `↑/↓` best-value bolding):
+     ```bash
+     python "<skill-dir>/scripts/csv_to_three_line_table.py" results.csv -o tables/tab_main.tex \
+         --caption "不同模型在测试集上的性能对比（均值 $\pm$ 95\% CI，n=5）" \
+         --label "tab:main_results" --bold-row "本文方法"
+     ```
+5. For detailed Chinese typesetting, three-line tables (`booktabs`), and `GB/T 7714-2015` BibTeX conventions, read [references/latex_gbt7714_guide.md](./references/latex_gbt7714_guide.md).
 
 ### Step 2: Generate Data, Statistical & Multi-Panel Figures (Non-AI + Post-Editable)
 1. Never invent or hide data. For small samples (`n < 10`), overlay raw replicate points alongside mean + 95% CI or boxplot (never bare mean bars). Prefer direct end-of-line labels over boxed legends.
@@ -60,8 +70,13 @@ A unified workflow for producing **standard Chinese course papers** (`ctexart` +
    * `.svg` (`svg.fonttype='none'`, live text nodes!) for manual font/layout tweaking in **Inkscape**,
    * `.png` (`450 DPI`) for visual inspection,
    * and runs `visual_qa.audit_layout()` + `check_figure.py`.
-4. **Mandatory Visual QA**: Always inspect the generated `.png` visually to verify zero text overlap, zero tofu glyphs (`□`), and clean spacing. If changing colors, audit via `python <skill-dir>/scripts/palette_audit.py --color ... --background "#FFFFFF"`.
-5. For 4 chart-family recipes and post-editing tools (Inkscape / Pylustrator / draw.io / Ipe), read [references/plotting_guide.md](./references/plotting_guide.md).
+4. **Mandatory Visual QA**: Always inspect the generated `.png` visually to verify zero text overlap, zero tofu glyphs (`□`), and clean spacing. If changing colors, audit via `python <skill-dir>/scripts/palette_audit.py --palette ocean_dusk --role normal-text`.
+5. **Runnable Ocean Dusk Reference Scripts**: Adapt directly from the four verified templates in [examples/](./examples/):
+   * [examples/plot_learning_curve_ci.py](./examples/plot_learning_curve_ci.py) — Scaling/learning curves + 95% CI band + raw seed scatter + direct end-of-line labels
+   * [examples/plot_ablation_forest.py](./examples/plot_ablation_forest.py) — Empirical/ablation forest plot with semantic Ocean Dusk hierarchy & significance stars
+   * [examples/plot_distribution_boxstrip.py](./examples/plot_distribution_boxstrip.py) — Small-sample semi-transparent boxplot + jittered stripplot + significance brackets
+   * [examples/plot_correlation_heatmap.py](./examples/plot_correlation_heatmap.py) — Pure-vector (`pcolormesh`) Ocean Dusk diverging correlation heatmap (zero base64 raster in SVG)
+6. For chart-family rules and post-editing tools (Inkscape / Pylustrator / draw.io / Ipe), read [references/plotting_guide.md](./references/plotting_guide.md).
 
 ### Step 3: Generate Vector Architecture / Workflow Diagrams (Never Use AI Image Generators)
 * **Route A — Native XeLaTeX/TikZ (Default, crispest LaTeX math)**:
