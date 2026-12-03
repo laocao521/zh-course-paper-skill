@@ -80,7 +80,14 @@ def cie_lstar(rgb: tuple[int, int, int]) -> float:
 
 
 def _load_palette_asset() -> ModuleType:
-    asset = Path(__file__).resolve().parents[1] / "assets" / "color_palettes.py"
+    here = Path(__file__).resolve().parent
+    candidates = [
+        here / "color_palettes.py",
+        here.parent / "assets" / "color_palettes.py",
+    ]
+    asset = next((p for p in candidates if p.is_file()), candidates[0])
+    if not asset.is_file():
+        raise CliError(f"cannot load bundled palette asset: {asset}")
     spec = importlib.util.spec_from_file_location(
         "_scientific_visualization_color_palettes", asset
     )
