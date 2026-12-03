@@ -8,10 +8,21 @@
   - Level 2 (`\subsection`): 小四号黑体加粗 (`\zihao{-4}\heiti\bfseries`)
   - Level 3 (`\subsubsection`): 小四号楷体加粗 (`\zihao{-4}\kaishu\bfseries`)
 - **Captions**: 五号 (`\small`), label bold sans (`图 1` / `表 1`), **Table captions ABOVE tables; Figure captions BELOW figures**.
+- **Toggleable Standalone Cover Page**:
+  - `resources/latex_template/main.tex` includes `\newif\ifcoverpage` at the top of the metadata block.
+  - `\coverpagetrue` (default): renders a standalone university course paper cover page (`\UniversityName`, `\PaperCategory`, centered bilingual title, aligned 6-row metadata form) with unnumbered cover and resets body page numbering to `1`.
+  - `\coverpagefalse` (or CLI override `xelatex "\def\NoCoverPage{1}\input{main.tex}"`): switches to a compact single-page header layout.
 
-## 2. Three-Line Tables (`booktabs`)
+## 2. Three-Line Tables (`booktabs` & One-Click CSV Conversion)
 - Use ONLY `\toprule`, `\midrule`, `\bottomrule`. Never use vertical rules (`|`) or double horizontal lines (`\hline\hline`).
 - Report uncertainty transparently in caption or column headers (`均值 ± 95% CI, n=5`), bold the best value per column.
+- Convert experimental `.csv` / `.tsv` files automatically via `scripts/csv_to_three_line_table.py`:
+  ```bash
+  python <skill>/scripts/csv_to_three_line_table.py results.csv -o tables/tab_main.tex \
+      --caption "测试集综合性能对比（均值 ± 95% CI，n=5）" \
+      --label "tab:main_results" --bold-row "本文方法"
+  ```
+  Headers containing `↓` or error/loss/latency keywords automatically bold the minimum value; accuracy/F1 headers bold the maximum value.
 
 ## 3. GB/T 7714-2015 BibTeX Citation Rules
 The template uses `\usepackage[sort&compress]{gbt7714}` + `\bibliographystyle{gbt7714-numeric}`:
